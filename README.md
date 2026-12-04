@@ -16,4 +16,4 @@ Usamos o Claude (Anthropic) como apoio nestas partes do trabalho:
 Os integrantes commitaram os arquivos na própria conta do GitHub. As escolhas de cidade, oferente e caminho foram aceitas pelo grupo a partir de sugestões do Claude.
 
 ## Log imutável para replay
-O componente que faz o papel de log imutável é o object store (MinIO), que guarda o JSON cru da telemetria particionado por `year/month/day/hour`. Se o detector mudar e for preciso recalcular 6 meses, reprocessamos esses arquivos e reenviamos ao detector. O DynamoDB Streams sozinho não serve, porque retém só 24h; o object store guarda todo o histórico.
+O componente que faz o papel de log imutável é o object store (MinIO), que guarda o JSON cru da telemetria particionado por `year/month/day/hour`. Se o detector mudar e for preciso recalcular 6 meses, reprocessamos esses arquivos e reenviamos ao detector. O DynamoDB Streams sozinho não serve, porque retém só 24h, o object store guarda todo o histórico.
