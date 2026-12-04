@@ -23,7 +23,7 @@ Classificação: PA/EL.
 | Free Tier ou local? | Sem Free Tier | Roda local no LocalStack (Caminho B) | Local só com container próprio |
 
 ### A.2.b) Escolha
-Escolhemos o Firehose gravando JSON cru no object store. Com 10 pulseiras publicando a cada 5 s, o volume é pequeno e não justifica shards ou brokers ligados 24h. O Firehose dispensa consumidor próprio e roda local no LocalStack. O trade-off é que ele não tem replay nativo: o JSON no MinIO faz o papel de log imutável. Se o detector mudar, reprocessamos os 6 meses lendo os arquivos do object store. Trocamos replay "pronto" por custo muito menor.
+Escolhemos o Firehose gravando JSON cru no object store. Com 10 pulseiras publicando a cada 5 s, o volume é pequeno e não justifica shards ou brokers ligados 24h.O Firehose dispensa consumidor próprio e roda local no LocalStack. O trade-off é que ele não tem replay nativo: o JSON no MinIO faz o papel de log imutável. Se o detector mudar, reprocessamos os 6 meses lendo os arquivos do object store. Trocamos replay "pronto" por custo muito menor.
 
 ### A.2.c) Divisão quente/frio
 - (i) TTL do quente: 24h na tabela `clinsense_quente` (DynamoDB, leitura pontual por `patient_id`), suficiente para o dashboard de "últimos 15 min".
